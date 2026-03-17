@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cine-Search Pro</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div id="app" data-loading="false">
+
+  <h1>Cine-Search Pro</h1>
+
+  <input
+    id="searchInput"
+    type="text"
+    placeholder="Search movies..."
+    autocomplete="off"
+  >
+
+  <ul id="results"></ul>
+
+</div>
+
+<template id="movie-template">
+  <li class="movie-item">
+    <span class="title"></span>
+  </li>
+</template>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

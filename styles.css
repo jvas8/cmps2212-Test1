@@ -1,0 +1,38 @@
+body{
+  font-family: Arial, sans-serif;
+  padding:40px;
+}
+
+#searchInput{
+  width:300px;
+  padding:8px;
+  font-size:16px;
+}
+
+#results{
+  margin-top:20px;
+  list-style:none;
+  padding:0;
+}
+
+.movie-item{
+  padding:10px;
+  border-bottom:1px solid #ddd;
+  cursor:pointer;
+}
+
+.movie-item:hover{
+  background:#f3f3f3;
+}
+
+.highlight{
+  background:yellow;
+}
+
+/* STATE BASED CSS */
+
+#app[data-loading="true"]::after{
+  content:"Loading...";
+  display:block;
+  margin-top:10px;
+}
