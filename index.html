@@ -1,31 +1,95 @@
+<!--Jeimy Vasquez-->
+<!--CMPS2212-Test #1-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cine-Search Pro</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
 <div id="app" data-loading="false">
 
-  <h1>Cine-Search Pro</h1>
+  <aside class="pane-left">
+    <div class="brand">
+      <span class="brand-mark">▸</span>
+      <span class="brand-name">CINE<em>SEARCH</em></span>
+    </div>
 
-  <input
-    id="searchInput"
-    type="text"
-    placeholder="Search movies..."
-    autocomplete="off"
-  >
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search any film…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search movies"
+      >
+      <button class="clear-btn" id="clearBtn" aria-label="Clear" hidden>✕</button>
+    </div>
 
-  <ul id="results"></ul>
+    <div class="list-header">
+      <span id="resultCount" class="result-count"></span>
+      <span class="cache-badge" id="cacheBadge">⚡ cached</span>
+    </div>
 
+    <ul id="results" role="listbox" aria-label="Movie results"></ul>
+
+    <div class="pane-left-footer">TMDB API</div>
+  </aside>
+
+  <main class="pane-right" id="paneRight">
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">— — —</div>
+      <p class="empty-title">Find your film</p>
+      <p class="empty-sub">search on the left. click a title to read more.</p>
+    </div>
+
+    <div class="detail-view" id="detailView">
+      <div class="detail-backdrop" id="detailBackdrop"></div>
+      <div class="detail-backdrop-fade"></div>
+
+      <div class="detail-scroll">
+        <div class="detail-hero">
+          <div class="detail-poster" id="detailPoster"></div>
+          <div class="detail-meta-block">
+            <div class="detail-genres" id="detailGenres"></div>
+            <h2 id="detailTitle"></h2>
+            <p class="detail-meta" id="detailMeta"></p>
+            <p class="detail-overview" id="detailOverview"></p>
+          </div>
+        </div>
+
+        <div class="panels-row">
+          <div class="panel">
+            <h3>Cast</h3>
+            <div class="panel-content" id="castContent"></div>
+          </div>
+          <div class="panel">
+            <h3>Trailers</h3>
+            <div class="panel-content" id="videosContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
 </div>
 
 <template id="movie-template">
-  <li class="movie-item">
-    <span class="title"></span>
+  <li class="movie-item" role="option" tabindex="-1">
+    <div class="movie-thumb"><img data-src="" alt="" loading="lazy"></div>
+    <div class="movie-body">
+      <span class="title"></span>
+      <span class="year"></span>
+    </div>
   </li>
 </template>
 
